@@ -3,7 +3,7 @@
 import { useQuery } from '@apollo/client'
 import { useState, useCallback, useEffect } from 'react'
 import { MultiSelect } from './components/MultiSelect'
-import { PRODUCTS_QUERY, USERS_QUERY, PURCHASES_QUERY} from '@/lib/queries'
+import { PRODUCTS_QUERY, PURCHASES_QUERY, USERS_QUERY} from '@/lib/queries'
 import './globals.css'
 import Pagination from './components/Pagination'
 import PurchaseList from './components/PurchaseList'
@@ -12,7 +12,7 @@ interface Purchase {
   id: string
   date: string
   user: { id: string; firstName: string; lastName: string; email: string }
-  product: { id: string; name: string }
+  product: { id: string; name: string, imageUrl:string }
 }
 interface ProductNode { id: string; name: string }
 interface UserNode { id: string; firstName: string; lastName: string }
@@ -27,7 +27,7 @@ export default function Home() {
   const [afterCursor, setAfterCursor] = useState<string | null>(null)
   const [cursorHistory, setCursorHistory] = useState<string[]>([])
 
-  // Reset pagination when filters change
+
   useEffect(() => {
     setAfterCursor(null)
     setCursorHistory([])
@@ -38,7 +38,7 @@ export default function Home() {
     loading: productsLoading,
     refetch: refetchProducts,
   } = useQuery(PRODUCTS_QUERY, {
-    variables: { first: 100 }, // plenty for filters
+    variables: { first: 100 }, 
     notifyOnNetworkStatusChange: true,
   })
 

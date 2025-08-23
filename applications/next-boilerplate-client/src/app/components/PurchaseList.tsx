@@ -1,8 +1,6 @@
 // components/PurchaseList.tsx
 'use client'
 
-import { faker } from '@faker-js/faker'
-
 interface Purchase {
     id: string
     date: string
@@ -15,14 +13,13 @@ interface Purchase {
     product: {
         id: string
         name: string
+        imageUrl:string
     }
 }
 
 interface Props {
     purchases: Purchase[]
 }
-const avatar = faker.image.avatar(); 
-const fixed = avatar.replace("cloudflare-ipfs.com", "ipfs.io");
 
 export default function PurchaseList({ purchases }: Props) {
     return (
@@ -45,7 +42,7 @@ export default function PurchaseList({ purchases }: Props) {
                             </p>
                         </div>
                         <img
-                            src={fixed}
+                            src={purchase.product.imageUrl.replace("cloudflare-ipfs.com", "ipfs.io")}
                             alt="Product avatar"
                             className="w-12 h-12 rounded-full object-cover"
                         />

@@ -7,7 +7,6 @@ import { FaAngleDown, FaAngleUp } from "react-icons/fa6";
 export interface selectedItems {
     id: string,
     name: string,
-    [key: string]: any
 }
 
 interface MultiSelectProps {

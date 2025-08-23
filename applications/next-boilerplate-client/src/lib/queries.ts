@@ -23,6 +23,7 @@ export const PRODUCTS_QUERY = gql`
       nodes {
         id
         name
+        imageUrl
       }
     }
   }
@@ -61,7 +62,7 @@ export const PURCHASES_QUERY = gql`
         id
         date
         user { id firstName lastName email }
-        product { id name }
+        product { id name imageUrl}
       }
       pageInfo {
         hasNextPage
