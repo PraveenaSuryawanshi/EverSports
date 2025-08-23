@@ -1,22 +1,5 @@
 import { gql } from '@apollo/client'
 
-export const PRODUCTS_QUERY_EXAMPLE = gql`
-  query Products($first: Int) {
-    products(first: $first) {
-      pageInfo {
-        hasNextPage
-        hasPreviousPage
-        startCursor
-        endCursor
-      }
-      nodes {
-        id
-        name
-      }
-    }
-  }
-`
-
 export const PRODUCTS_QUERY = gql`
   query Products($searchTerm: String, $first: Int) {
     products(searchTerm: $searchTerm, first: $first) {
